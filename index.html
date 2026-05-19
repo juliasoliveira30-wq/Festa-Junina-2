@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arraiá da Cidade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Arraiá da Cidade</h1>
+    <ul id="navMenu">
+      <li onclick="scrollInicio()">Início</li>
+      <li onclick="scrollProgramacao()">Programação</li>
+      <li onclick="scrollComidas()">Comidas</li>
+      <li onclick="scrollIngressos()">Ingressos</li>
+      <li onclick="scrollGaleria()">Galeria</li>
+    </ul>
+    <div class="nav-buttons">
+      <button onclick="abrirLogin()">Entrar</button>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" onclick="fecharLogin()">×</button>
+      <div class="login-container">
+        <h2>Bem-vindo! 🎉</h2>
+        <p>Faça login para participar da festa</p>
+        <div class="form-group">
+          <label>Email:</label>
+          <input id="login-email" type="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha:</label>
+          <input id="login-senha" type="password" placeholder="••••••••">
+        </div>
+        <button class="btn-login" onclick="efetuarLogin()">Entrar</button>
+        <p class="lgpd-login">Uai, seus dados tão guardado num baú seguro do nosso arraiá. A gente usa só pra te avisar das novidades, nada de sair espalhando por aí.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h2>Vem pro</h2>
+      <h1>ARRAIÁ!</h1>
+      <p>Muita comida boa, música e alegria 🎊</p>
+      <button onclick="scrollProgramacao()">Ver Programação</button>
+    </div>
+  </header>
+
+  <!-- PROGRAMAÇÃO -->
+  <section id="programacao" class="programacao">
+    <h2>🔥 Programação Oficial 🔥</h2>
+    <!-- 👇 CONTAINER CRÍTICO ADICIONADO -->
+    <div id="eventos" class="eventos"></div>
+  </section>
+
+  <!-- COMIDAS -->
+  <section id="comidas" class="comidas">
+    <h2>🌽 Nossas Comidas Típicas 🌽</h2>
+    <div class="comidas-grid">
+      <div class="comida-card">
+        <img src="https://www.receitasnestle.com.br/sites/default/files/srh_recipes/35e070a4433d56546d2296bc362ac03b.jpeg" alt="Pamonha">
+        <h3>Pamonha</h3>
+      </div>
+      <div class="comida-card">
+        <img src="https://p2.trrsf.com/image/fget/cf/1200/900/middle/images.terra.com/2023/06/19/como-fazer-milho-cozido-u85necz3xhdf.jpg" alt="Milho Cozido">
+        <h3>Milho Cozido</h3>
+      </div>
+      <div class="comida-card">
+        <img src="https://www.lecreuset.com.br/dw/image/v2/BDRT_PRD/on/demandware.static/-/Sites-le-creuset-br-master/default/dw46131ac0/images/canjica_com_doce_de_leite_receita_le_creuset.png?sw=650&sh=650&sm=fit" alt="Canjica">
+        <h3>Canjica</h3>
+      </div>
+      <div class="comida-card">
+        <img src="https://guiadacozinha.com.br/wp-content/uploads/2019/10/ma%C3%A7%C3%A3-amor-tradicional-chocolate-768x619.jpg" alt="Maçã do Amor">
+        <h3>Maçã do Amor</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGRESSOS -->
+  <section id="ingressos" class="ingressos">
+    <h2>🎫 Compre Seus Ingressos 🎫</h2>
+    <div class="ingressos-grid">
+      <div class="ingresso-card">
+        <h3>Inteira</h3>
+        <p class="descricao">Acesso a todas as atrações e barracas</p>
+        <p class="preco">R$ 50,00</p>
+        <div class="quantidade-selector">
+          <button onclick="mudarQuantidade('inteira', -1)">-</button>
+          <input type="number" id="qtd-inteira" value="0" readonly>
+          <button onclick="mudarQuantidade('inteira', 1)">+</button>
+        </div>
+      </div>
+      <div class="ingresso-card">
+        <h3>Meia</h3>
+        <p class="descricao">Estudantes, idosos e professores</p>
+        <p class="preco">R$ 25,00</p>
+        <div class="quantidade-selector">
+          <button onclick="mudarQuantidade('meia', -1)">-</button>
+          <input type="number" id="qtd-meia" value="0" readonly>
+          <button onclick="mudarQuantidade('meia', 1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="carrinho-section">
+      <div class="carrinho-info">
+        <h3>Meu Carrinho</h3>
+        <p>Total de ingressos: <span id="total-qtde">0</span></p>
+        <p>Valor total: R$ <span id="total-valor">0,00</span></p>
+        <button class="btn-comprar" onclick="abrirCheckout()">Finalizar Compra</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL CHECKOUT -->
+  <div id="checkoutModal" class="modal-overlay">
+    <div class="modal-content checkout-modal">
+      <button class="close-btn" onclick="fecharCheckout()">×</button>
+      <div class="checkout-container">
+        <h2>Finalizar Compra 🎉</h2>
+        <div class="carrinho-resumo">
+          <h3>Resumo do Pedido</h3>
+          <p>Total: R$ <span id="checkout-total">0,00</span></p>
+        </div>
+        <div class="form-group"><label>Nome Completo:</label><input id="checkout-nome" type="text"></div>
+        <div class="form-group"><label>Email:</label><input id="checkout-email" type="email"></div>
+        <div class="form-group"><label>Telefone:</label><input id="checkout-telefone" type="tel"></div>
+        <div class="form-group"><label>CPF:</label><input id="checkout-cpf" type="text"></div>
+        <button class="btn-finalizar" onclick="confirmarCompra()">Confirmar Pagamento</button>
+        <p id="lgpd-checkout" class="lgpd-checkout"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIA -->
+  <section id="galeria" class="galeria">
+    <h2>📸 Galeria do Arraiá 📸</h2>
+    <div class="galeria-grid">
+      <img src="https://blog.solo.ind.br/wp-content/uploads/2017/06/Conheca-as-Melhores-Cidades-Para-Aproveitar-Festas-Juninas-no-Brasil.jpg" class="imagem-clicavel" onclick="abrirGaleria(this.src)">
+      <img src="https://s.calendarr.com/upload/articles/pe/sc/pescaria-junina_c.jpg?width=640" class="imagem-clicavel" onclick="abrirGaleria(this.src)">
+      <img src="https://www.canaadoscarajas.pa.gov.br/novo/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-17-at-22.21.51-534x462.jpeg" class="imagem-clicavel" onclick="abrirGaleria(this.src)">
+      <img src="https://s2-g1.glbimg.com/r-G8fN1dMqZgIiw2HOZzgl70LtE=/0x0:2944x1968/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/C/i/CRpJoySUCI2DLREmrzvA/2017-06-30-festa-junina-abertura-ft-emerson-ferraz-319.jpg" class="imagem-clicavel" onclick="abrirGaleria(this.src)">
+    </div>
+  </section>
+
+  <!-- MODAL GALERIA -->
+  <div id="galeraModal" class="modal-galeria">
+    <span class="close-galera" onclick="fecharGaleria()">×</span>
+    <img id="imagemExpandida" class="modal-galeria-content" src="">
+  </div>
+
+  <!-- FOGUEIRA ANIMADA -->
+  <div id="fogueira-container"></div>
+
+  <!-- BOTÃO CORREIO ELEGANTE -->
+  <button id="btn-correio" class="btn-flutuante btn-correio" onclick="abrirCorreio()" title="Correio Elegante">💌</button>
+
+  <!-- MODAL CORREIO ELEGANTE -->
+  <div id="correioModal" class="modal-overlay">
+    <div class="modal-content correio-modal">
+      <button class="close-btn" onclick="fecharCorreio()">×</button>
+      <h2>💌 Correio Elegante 💌</h2>
+      <div class="correio-container">
+        <div class="correio-form">
+          <h3>Envie uma cantada caipira!</h3>
+          <div class="form-group">
+            <label>Para quem:</label>
+            <input type="text" id="correio-para" placeholder="Nome da pessoa">
+          </div>
+          <div class="form-group">
+            <label>Escolha a cantada:</label>
+            <select id="correio-tipo">
+              <option value="auto">🤖 Gerar com IA (automático)</option>
+              <option value="1">Clássica Caipira</option>
+              <option value="2">Romântica do Sertão</option>
+              <option value="3">Divertida Junina</option>
+              <option value="4">Curiosa e Criativa</option>
+            </select>
+          </div>
+          <button class="btn-correio-enviar" onclick="gerarCantada()">✨ Gerar Cantada</button>
+          <div id="correio-resultado" class="correio-resultado"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÃO BARRACA DO BEIJO -->
+  <button id="btn-barraca" class="btn-flutuante btn-barraca" onclick="abrirBarraca()" title="Barraca do Beijo">💋</button>
+
+  <!-- MODAL BARRACA DO BEIJO -->
+  <div id="barracaModal" class="modal-overlay">
+    <div class="modal-content barraca-modal">
+      <button class="close-btn" onclick="fecharBarraca()">×</button>
+      <h2>💋 Barraca do Beijo - Agendamento 💋</h2>
+      <div class="barraca-container">
+        <div class="fila-info">
+          <p>👥 Pessoas na fila: <span id="fila-contador">0</span></p>
+          <p>⏱️ Tempo de espera: <span id="fila-tempo">~5 min</span></p>
+        </div>
+        <div class="barraca-form">
+          <h3>Reserve seu horário!</h3>
+          <div class="form-group">
+            <label>Seu nome:</label>
+            <input type="text" id="barraca-nome" placeholder="Digite seu nome">
+          </div>
+          <div class="form-group">
+            <label>Horário desejado:</label>
+            <select id="barraca-horario">
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="15:00">15:00</option>
+              <option value="15:30">15:30</option>
+              <option value="16:00">16:00</option>
+              <option value="16:30">16:30</option>
+              <option value="17:00">17:00</option>
+              <option value="17:30">17:30</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+          <button class="btn-agendar" onclick="adicionarNaFila()">Entrar na Fila</button>
+        </div>
+        <div class="fila-lista">
+          <h3>📋 Fila Virtual</h3>
+          <p id="fila-status" class="fila-status">Nenhuma pessoa na fila ainda 😊</p>
+          <div id="fila-pessoas" class="pessoas-fila"></div>
+        </div>
+      </div>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
